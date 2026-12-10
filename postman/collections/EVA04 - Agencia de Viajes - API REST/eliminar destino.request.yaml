@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{base_url}}/api/destinos/15/"
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ptl}}"
+order: 5000

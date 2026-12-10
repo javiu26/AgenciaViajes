@@ -1,0 +1,14 @@
+$kind: collection
+variables:
+  - key: base_url
+    value: ""
+    disabled: false
+  - key: access
+    value: ""
+    disabled: false
+  - key: refresh
+    value: ""
+    disabled: false
+  - key: json_web_token_0ptl
+    secret: true
+    disabled: false

@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{base_url}}/api/token/refresh/"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"refresh\": \"{{refresh}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      if (pm.response.code === 200) {\r
+
+      \    pm.collectionVariables.set(\"access\", response.access);\r
+
+      }\r
+
+      \r
+
+      pm.test(\"Access renovado correctamente\", function () {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });"
+    language: text/javascript
+order: 6000

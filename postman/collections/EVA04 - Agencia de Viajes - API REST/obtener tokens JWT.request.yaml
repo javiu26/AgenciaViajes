@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{base_url}}/api/token/"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"username\": \"admin\",\r
+
+    \    \"password\": \"ad20262026\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "const response = pm.response.json();\r
+
+      \r
+
+      if (pm.response.code === 200) {\r
+
+      \    pm.collectionVariables.set(\"access\", response.access);\r
+
+      \    pm.collectionVariables.set(\"refresh\", response.refresh);\r
+
+      }"
+    language: text/javascript
+order: 1000

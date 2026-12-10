@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/api/destinos/15/"
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"nombre\": \"Cartagena actualizada\",\r
+
+    \    \"pais\": \"Colombia\",\r
+
+    \    \"precio\": 800000,\r
+
+    \    \"cupos\": 12,\r
+
+    \    \"descripcion\": \"Destino turístico con playas, historia y excursiones.\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ptl}}"
+order: 4000
